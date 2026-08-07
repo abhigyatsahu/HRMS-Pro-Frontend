@@ -1,6 +1,6 @@
 // src/constants/roles.constants.ts
 
-export const ROLES = {
+export const USER_ROLES = {
   SUPER_ADMIN: "SUPER_ADMIN",
   ADMIN: "ADMIN",
   HR_MANAGER: "HR_MANAGER",
@@ -8,5 +8,5 @@ export const ROLES = {
   EMPLOYEE: "EMPLOYEE",
 } as const;
 
-export type Role =
-  (typeof ROLES)[keyof typeof ROLES];
+export type UserRole =
+  (typeof USER_ROLES)[keyof typeof USER_ROLES];

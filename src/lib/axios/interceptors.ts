@@ -4,6 +4,7 @@ import type {
 } from "axios";
 
 import { API_ENDPOINTS } from "@/api/endpoints";
+import { clearSessionFlag } from "@/features/auth/utils/session";
 
 import { apiClient } from "./client";
 
@@ -36,7 +37,8 @@ apiClient.interceptors.response.use(
     const isAuthRequest =
       url.includes(API_ENDPOINTS.AUTH.LOGIN) ||
       url.includes(API_ENDPOINTS.AUTH.LOGOUT) ||
-      url.includes(API_ENDPOINTS.AUTH.REFRESH);
+      url.includes(API_ENDPOINTS.AUTH.REFRESH) ||
+      url.includes(API_ENDPOINTS.AUTH.ME);
 
     if (
       originalRequest._retry ||
@@ -58,6 +60,7 @@ apiClient.interceptors.response.use(
 
       return apiClient(originalRequest);
     } catch (refreshError) {
+      clearSessionFlag();
       return Promise.reject(refreshError);
     } finally {
       refreshPromise = null;

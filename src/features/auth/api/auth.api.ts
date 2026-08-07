@@ -46,12 +46,26 @@ export async function logout() {
 
 
 export async function getCurrentUser() {
-  const response =
-    await apiClient.get<CurrentUserResponse>(
-      API_ENDPOINTS.AUTH.ME,
-    );
+  try {
+    const response =
+      await apiClient.get<CurrentUserResponse>(
+        API_ENDPOINTS.AUTH.ME,
+      );
 
-  return response.data.data;
+    return response.data.data;
+  } catch (error: unknown) {
+    const axiosError = error as {
+      response?: { status?: number };
+    };
+
+    if (
+      axiosError.response?.status === 401
+    ) {
+      return null;
+    }
+
+    throw error;
+  }
 }
 
 

@@ -1,15 +1,17 @@
 // src/features/auth/types/auth.types.ts
+import type { UserRole } from "@/constants/roles.constants";
 
 export interface AuthUser {
   uuid: string;
 
   username: string;
-
   email: string;
 
   first_name: string;
   last_name: string;
   full_name: string;
+
+  role: UserRole;
 
   is_staff: boolean;
   is_superuser: boolean;
@@ -37,8 +39,5 @@ export interface CurrentUserResponse {
 
 export interface CsrfResponse {
   success: boolean;
-
-  data: {
-    csrfToken: string;
-  };
+  csrfToken: string;
 }

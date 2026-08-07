@@ -5,16 +5,21 @@ import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/lib/react-query";
 
 import { getCurrentUser } from "../api";
+import { hasSessionFlag } from "../utils/session";
 
 import type { AuthUser } from "../types";
 
 export function useAuth() {
+  const sessionExists = hasSessionFlag();
+
   const query = useQuery<
     AuthUser | null
   >({
     queryKey: QUERY_KEYS.auth.user,
 
     queryFn: getCurrentUser,
+
+    enabled: sessionExists,
 
     retry: false,
 
@@ -33,7 +38,8 @@ export function useAuth() {
     isAuthenticated:
       query.data != null,
 
-    isLoading: query.isPending,
+    isLoading:
+      sessionExists && query.isPending,
 
     isError: query.isError,
 
@@ -41,4 +47,4 @@ export function useAuth() {
 
     refetch: query.refetch,
   };
-}
+}

@@ -16,6 +16,8 @@ import { ROUTES } from "@/routes/routeConfig";
 import { LoginPage } from "@/features/auth/pages/LoginPage";
 import { DashboardPage } from "@/features/dashboard/pages";
 import NotFoundPage from "@/features/common/pages/NotFoundPage";
+import UnauthorizedPage from "@/features/common/pages/UnauthorizedPage";
+import ServerErrorPage from "@/features/common/pages/ServerErrorPage";
 
 const router = createBrowserRouter([
   {
@@ -53,6 +55,16 @@ const router = createBrowserRouter([
   },
 
   {
+    path: ROUTES.UNAUTHORIZED,
+    element: <UnauthorizedPage />,
+  },
+
+  {
+    path: ROUTES.SERVER_ERROR,
+    element: <ServerErrorPage />,
+  },
+
+  {
     path: "*",
     element: <NotFoundPage />,
   },
@@ -60,4 +72,4 @@ const router = createBrowserRouter([
 
 export default function AppRoutes() {
   return <RouterProvider router={router} />;
-}
+}

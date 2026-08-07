@@ -13,6 +13,8 @@ import {
   login,
 } from "../api";
 
+import { setSessionFlag } from "../utils/session";
+
 import type { LoginCredentials } from "../types";
 
 export function useLogin() {
@@ -28,6 +30,8 @@ export function useLogin() {
     },
 
     onSuccess: (user) => {
+      setSessionFlag();
+
       queryClient.setQueryData(
         QUERY_KEYS.auth.user,
         user,
