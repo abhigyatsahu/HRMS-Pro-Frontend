@@ -1,49 +1,30 @@
 // src/constants/permissions.constants.ts
 
 export const PERMISSIONS = {
-  EMPLOYEE: {
-    VIEW: "employee.view",
-    CREATE: "employee.create",
-    UPDATE: "employee.update",
-    DELETE: "employee.delete",
-  },
+  DASHBOARD_VIEW: "dashboard.view",
 
-  DEPARTMENT: {
-    VIEW: "department.view",
-    CREATE: "department.create",
-    UPDATE: "department.update",
-    DELETE: "department.delete",
-  },
+  EMPLOYEE_VIEW: "employee.view",
+  EMPLOYEE_CREATE: "employee.create",
+  EMPLOYEE_UPDATE: "employee.update",
+  EMPLOYEE_DELETE: "employee.delete",
 
-  ATTENDANCE: {
-    VIEW: "attendance.view",
-    CREATE: "attendance.create",
-    UPDATE: "attendance.update",
-    DELETE: "attendance.delete",
-  },
+  DEPARTMENT_VIEW: "department.view",
+  DEPARTMENT_MANAGE: "department.manage",
 
-  LEAVE: {
-    VIEW: "leave.view",
-    CREATE: "leave.create",
-    APPROVE: "leave.approve",
-    REJECT: "leave.reject",
-    DELETE: "leave.delete",
-  },
+  ATTENDANCE_VIEW_SELF: "attendance.view_self",
+  ATTENDANCE_VIEW_ALL: "attendance.view_all",
+  ATTENDANCE_MANAGE: "attendance.manage",
 
-  PAYROLL: {
-    VIEW: "payroll.view",
-    CREATE: "payroll.create",
-    UPDATE: "payroll.update",
-    PROCESS: "payroll.process",
-  },
+  LEAVE_VIEW_SELF: "leave.view_self",
+  LEAVE_CREATE: "leave.create",
+  LEAVE_APPROVE: "leave.approve",
 
-  REPORT: {
-    VIEW: "report.view",
-    EXPORT: "report.export",
-  },
+  PAYROLL_VIEW_SELF: "payroll.view_self",
+  PAYROLL_VIEW_ALL: "payroll.view_all",
+  PAYROLL_MANAGE: "payroll.manage",
 
-  SETTINGS: {
-    VIEW: "settings.view",
-    UPDATE: "settings.update",
-  },
+  SETTINGS_MANAGE: "settings.manage",
 } as const;
+
+export type Permission =
+  (typeof PERMISSIONS)[keyof typeof PERMISSIONS];

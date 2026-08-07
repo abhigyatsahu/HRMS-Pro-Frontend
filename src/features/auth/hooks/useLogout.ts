@@ -8,12 +8,15 @@ import {
 } from "@/lib/react-query";
 
 import { logout } from "../api";
+import { clearSessionFlag } from "../utils/session";
 
 export function useLogout() {
   return useMutation({
     mutationFn: logout,
 
     onSuccess: async () => {
+      clearSessionFlag();
+
       // Stop any active /me request
       await queryClient.cancelQueries({
         queryKey: QUERY_KEYS.auth.user,
