@@ -1,9 +1,12 @@
-// src/App.tsx
-
+import { Toaster } from "@/components/ui/toast";
 import { AppRoutes } from "@/routes";
 
 function App() {
-  return <AppRoutes />;
+  return (
+    <Toaster>
+      <AppRoutes />
+    </Toaster>
+  );
 }
 
 export default App;

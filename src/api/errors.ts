@@ -1,30 +1,55 @@
-// src/api/errors.ts
-
 import axios from "axios";
+
+type ErrorValue = string | string[] | Record<string, unknown>;
 
 interface ApiErrorResponse {
   detail?: string;
   message?: string;
-
   non_field_errors?: string[];
-
-  [key: string]:
-    | string
-    | string[]
-    | undefined;
+  errors?: Record<string, ErrorValue>;
+  [key: string]: ErrorValue | boolean | undefined;
 }
 
-export function getApiErrorMessage(
-  error: unknown,
-): string {
+function extractFirstError(value: ErrorValue | undefined): string | null {
+  if (!value) {
+    return null;
+  }
+  if (typeof value === "string") {
+    return value;
+  }
+  if (Array.isArray(value)) {
+    const first = value[0];
+    return typeof first === "string" ? first : null;
+  }
+  if (typeof value === "object") {
+    for (const [key, nested] of Object.entries(value)) {
+      const msg = extractFirstError(nested as ErrorValue);
+      if (msg) {
+        return key === "non_field_errors" || key === "detail"
+          ? msg
+          : `${key.replace(/_/g, " ")}: ${msg}`;
+      }
+    }
+  }
+  return null;
+}
+
+export function getApiErrorMessage(error: unknown): string {
   if (axios.isAxiosError<ApiErrorResponse>(error)) {
     const data = error.response?.data;
 
-    if (data?.message) {
+    if (data?.errors) {
+      const nestedMsg = extractFirstError(data.errors);
+      if (nestedMsg) {
+        return nestedMsg;
+      }
+    }
+
+    if (typeof data?.message === "string" && data.message) {
       return data.message;
     }
 
-    if (data?.detail) {
+    if (typeof data?.detail === "string" && data.detail) {
       return data.detail;
     }
 
