@@ -1,7 +1,7 @@
 // src/features/auth/api/auth.api.ts
 
 import { API_ENDPOINTS } from "@/api/endpoints";
-import { apiClient } from "@/lib/axios";
+import { apiClient, setCsrfToken } from "@/lib/axios";
 
 import type {
   CsrfResponse,
@@ -16,6 +16,8 @@ export async function initializeCsrf() {
     await apiClient.get<CsrfResponse>(
       API_ENDPOINTS.AUTH.CSRF,
     );
+
+  setCsrfToken(response.data.csrfToken);
 
   return response.data;
 }
