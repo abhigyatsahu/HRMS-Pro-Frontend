@@ -39,6 +39,7 @@ export const ROUTES = {
 
   // Reports
   REPORTS: "/reports",
+  AUDIT_LOGS: "/audit-logs",
 
   // User
   PROFILE: "/profile",

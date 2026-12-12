@@ -1,25 +1,17 @@
 /* src/styles/variables.css */
 
 :root {
-  /* Layout */
-
   --sidebar-width: 16rem;
   --sidebar-collapsed-width: 4.5rem;
-
-  --header-height: 4rem;
-
-  --content-max-width: 1600px;
-
-  /* Radius */
+  --header-height: 3.75rem;
+  --content-max-width: 1520px;
 
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
 
-  /* Animation */
-
   --transition-fast: 150ms;
-  --transition-normal: 250ms;
-  --transition-slow: 350ms;
+  --transition-normal: 220ms;
+  --transition-slow: 320ms;
 }

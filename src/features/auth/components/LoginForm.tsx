@@ -101,8 +101,8 @@ export function LoginForm() {
         </Alert>
       )}
 
-      <div className="space-y-2">
-        <Label htmlFor="username">
+      <div className="space-y-1.5">
+        <Label htmlFor="username" className="text-xs font-medium text-foreground">
           Username
         </Label>
 
@@ -112,72 +112,40 @@ export function LoginForm() {
           autoComplete="username"
           placeholder="Enter your username"
           disabled={loading}
-          aria-invalid={
-            Boolean(errors.username)
-          }
+          className="h-10 bg-background"
+          aria-invalid={Boolean(errors.username)}
           {...register("username")}
         />
 
         {errors.username && (
-          <p className="text-sm text-destructive">
+          <p className="text-xs font-medium text-destructive">
             {errors.username.message}
           </p>
         )}
       </div>
 
-      <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <Label htmlFor="password">
-            Password
-          </Label>
-
-          <button
-            type="button"
-            className="text-sm text-primary hover:underline"
-            onClick={() => {
-              // Forgot password route later.
-            }}
-          >
-            Forgot password?
-          </button>
-        </div>
+      <div className="space-y-1.5">
+        <Label htmlFor="password" className="text-xs font-medium text-foreground">
+          Password
+        </Label>
 
         <div className="relative">
           <Input
             id="password"
-            type={
-              showPassword
-                ? "text"
-                : "password"
-            }
+            type={showPassword ? "text" : "password"}
             autoComplete="current-password"
             placeholder="Enter your password"
             disabled={loading}
-            className="pr-10"
-            aria-invalid={
-              Boolean(errors.password)
-            }
+            className="h-10 bg-background pr-10"
+            aria-invalid={Boolean(errors.password)}
             {...register("password")}
           />
 
           <button
             type="button"
-            onClick={() =>
-              setShowPassword(
-                (previous) => !previous,
-              )
-            }
-            className="
-              absolute right-3 top-1/2
-              -translate-y-1/2
-              text-muted-foreground
-              hover:text-foreground
-            "
-            aria-label={
-              showPassword
-                ? "Hide password"
-                : "Show password"
-            }
+            onClick={() => setShowPassword((previous) => !previous)}
+            className="absolute top-1/2 right-3 -translate-y-1/2 rounded-sm p-0.5 text-muted-foreground transition-colors hover:text-foreground"
+            aria-label={showPassword ? "Hide password" : "Show password"}
           >
             {showPassword ? (
               <EyeOff className="size-4" />
@@ -188,25 +156,21 @@ export function LoginForm() {
         </div>
 
         {errors.password && (
-          <p className="text-sm text-destructive">
+          <p className="text-xs font-medium text-destructive">
             {errors.password.message}
           </p>
         )}
       </div>
 
-      <Button
-        type="submit"
-        className="w-full"
-        disabled={loading}
-      >
+      <Button type="submit" className="h-10 w-full font-medium shadow-xs" disabled={loading}>
         {loading ? (
           <>
-            <Loader2 className="animate-spin" />
+            <Loader2 className="size-4 animate-spin" />
             Signing in...
           </>
         ) : (
           <>
-            <LogIn />
+            <LogIn className="size-4" />
             Sign in
           </>
         )}
